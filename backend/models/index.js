@@ -2,6 +2,9 @@ const Product = require("./Product");
 const Customer = require("./Customer");
 const Order = require("./Order");
 const OrderItem = require("./OrderItem");
+const User = require("./User");
+const Address = require("./Address");
+const Category = require("./category");
 Customer.hasMany(Order, {
     foreignKey: "customerId"
 });
@@ -23,8 +26,13 @@ Product.hasMany(OrderItem, {
 OrderItem.belongsTo(Product, {
     foreignKey: "productId"
 });
-const User = require("./User");
-const Address = require("./Address");
+Category.hasMany(Product, {
+    foreignKey: "categoryId"
+});
+
+Product.belongsTo(Category, {
+    foreignKey: "categoryId"
+});
 User.hasMany(Address, {
     foreignKey: "userId",
     onDelete: "CASCADE"
@@ -39,5 +47,6 @@ module.exports = {
     Order,
     OrderItem,
     User,
-    Address
+    Address,
+    Category
 };

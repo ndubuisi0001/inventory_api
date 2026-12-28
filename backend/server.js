@@ -6,11 +6,13 @@ const customerRoutes = require("./routes/customerRoutes");
 const sequelize = require("./config/database");
 const userRoutes = require("./routes/userRoutes");
 const addressRoutes = require("./routes/addressRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
 app.use(express.json());
 app.use("/api/products", productRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/addresses", addressRoutes);
+app.use("/api/categories", categoryRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Inventory API is running"
