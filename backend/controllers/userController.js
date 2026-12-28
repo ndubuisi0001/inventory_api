@@ -166,7 +166,28 @@ const getMyProfile = async (req, res) => {
         });
     }
 };
+// GET ALL USERS (ADMIN)
+const getAllUsers = async (req, res) => {
+    try {
+        const users = await User.findAll({
+            attributes: { exclude: ["password"] }
+        });
+
+        return res.status(200).json({
+            message: "Users retrieved successfully",
+            count: users.length,
+            users
+        });
+
+    } catch (error) {
+        console.error("Get all users error:", error);
+
+        return res.status(500).json({
+            message: "Something went wrong while retrieving users"
+        });
+    }
+};
 
 module.exports = {
-    registerUser,loginUser,getMyProfile,
+    registerUser,loginUser,getMyProfile,getAllUsers
 };
